@@ -27,7 +27,6 @@ HEROES = [
 ]
 
 
-# ---------- find_tallest_hero: основные сценарии ----------
 
 @pytest.mark.parametrize(
     "gender, has_work, expected",
@@ -129,7 +128,6 @@ def test_parse_height_cm_without_appearance():
     assert parse_height_cm({}) is None
 
 
-# ---------- работа ----------
 
 @pytest.mark.parametrize(
     "occupation, expected",
@@ -155,7 +153,6 @@ def test_hero_with_missing_sections_is_ignored():
     assert find_tallest_hero("Male", True, heroes)["name"] == "Ok"
 
 
-# ---------- валидация аргументов ----------
 
 @pytest.mark.parametrize("gender", [None, 1, ["Male"], True])
 def test_invalid_gender_type_raises(gender):
@@ -169,7 +166,6 @@ def test_invalid_has_work_type_raises(has_work):
         find_tallest_hero("Male", has_work, HEROES)
 
 
-# ---------- работа с API (без реальной сети) ----------
 
 def _fake_response(payload=None, error=None):
     resp = mock.Mock()
@@ -208,8 +204,6 @@ def test_find_tallest_hero_loads_from_api_by_default():
     fetch.assert_called_once()
     assert result["name"] == "Tall Woman Job"
 
-
-# ---------- интеграционный тест с реальным API ----------
 
 @pytest.mark.integration
 def test_real_api_returns_hero_for_all_combinations():
